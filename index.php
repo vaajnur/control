@@ -21,6 +21,7 @@ define('VERSION', '1.1.4');
 define('DIRECT', true);
 define('ENVIRONMENT', 'development'); // production | development
 
+// log1
 // Error Reporting
 if(ENVIRONMENT == 'production') {
     error_reporting(0);
