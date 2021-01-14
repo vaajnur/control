@@ -5,3 +5,4 @@ system
 *.html
 README.md
 adminer.php
+db.php
