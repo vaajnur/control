@@ -4614,7 +4614,7 @@ div.hopscotch-bubble {
 
 .tabledit-confirm-button {
   position: absolute;
-  right: -50px; }
+  right: 0px; }
 
   .select2-container--default .select2-selection--single {
     min-height: 38px;
@@ -4631,4 +4631,9 @@ div.hopscotch-bubble {
 
   .select2-container--default .select2-selection--single {
     border: 1px solid #ced4da !important;
+  }
+
+  .tabledit-toolbar .btn-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
   }

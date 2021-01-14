@@ -71,19 +71,19 @@
                   </div>
                   <? if($this->session->get('logined')->role == 'admin'){?>
                   <div class="form-group col-md-6">
-                    <label for="commission" class="col-form-label">Комиссия</label>
+                    <label for="commission" class="col-form-label">Комиссия %</label>
                     <input type="text" 
                           value="<?=isset($deal)?$deal->komissia:'';?>"
                            class="form-control" 
                            name="komissia" 
                            id="commission"
-                           placeholder='Введите комиссию' 
+                           placeholder='Введите комиссию в %' 
 
                            data-inputmask="'mask': '9[9][9]'"
                            data-inputmask-clearmaskonlostfocus="true"
                            data-inputmask-regex="^[0-9][0-9]?$|^100$"
 
-                           data-parsley-required-message="Введите комиссию." 
+                           data-parsley-required-message="Введите комиссию 0-100." 
                            data-parsley-pattern="^[0-9][0-9]?$|^100$" 
                            data-parsley-pattern-message="Комиссия 0-100" 
                            data-parsley-required

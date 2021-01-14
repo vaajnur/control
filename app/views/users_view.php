@@ -84,7 +84,8 @@
 <?php echo get_js('libs/dropify/dropify.min'); ?>
 <?php echo get_js('pages/form-fileupload.init'); ?>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script> -->
+<script src="/public/js/libs/select2/select2.js"></script>
 <?php echo get_js('script'); ?>
 
 

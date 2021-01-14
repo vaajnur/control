@@ -209,8 +209,11 @@ $(function(){
 		})
 	})
 
+	
+
 	// SHOW SELECT / CHANGE BUTTONS
 	$(document).on('click', 'button.tabledit-edit-button', function(){
+
 		$(this).closest('.btn-group').find('.tabledit-delete-button').hide();
 
 		if ($(this).find('span').hasClass('mdi-pencil')) {
@@ -229,6 +232,9 @@ $(function(){
 		}
 	})
 
+
+
+
 	// DELETE
 	$(document).on('click', 'button.tabledit-delete-button', function() {
 
@@ -242,15 +248,7 @@ $(function(){
 			$(this).find('i').attr('class', 'fas fa-trash-alt');
 			$(this).closest('.btn-group').find('.tabledit-edit-button').show();
 			$(this).closest('.tabledit-toolbar').find('.tabledit-confirm-button').hide();
-		}
-
-		
-	});
-
-	// DELETE CONFIR
-	$(document).on('click', '.tabledit-confirm-button', function() {
-		console.log($(this))
-		$(this).closest('tr').childrern().last().html('')
+		}		
 	});
 
 

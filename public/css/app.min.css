@@ -33,3 +33,16 @@
 .parsley-success {
 	border-color: #ced4da !important;
 }
+
+table div.btn-toolbar {
+	flex-wrap: nowrap;
+}
+
+.tabledit-confirm-button.btn.btn-sm.btn-danger {
+	right: 0 !important;
+	position: static;
+}
+
+.tabledit-deleted-row.danger button {
+	display: none;
+}
