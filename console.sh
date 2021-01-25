@@ -102,3 +102,6 @@ class ${name}_model extends Model
 		else
 			echo -e $"\n view Created\n"
 		fi
+
+
+echo 'please add route for final actions!'

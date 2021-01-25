@@ -19,6 +19,9 @@ class dealpage extends Controller
 		$this->upload->config(['upload_path'  => ROOT_DIR . 'public/upload', 
 			// 'allowed_types' => 'pdf'
 		]);
+		$user_id = $this->session->get('logined')->id;
+		$user_role = $this->session->get('logined')->role;
+		
 
 		if(  ( $this->input->post('send-new-deal') || $this->input->post('send-edit-deal')) && $this->input->request_method() == 'POST'){
 			$required_fields = array(
@@ -89,9 +92,9 @@ class dealpage extends Controller
 		$this->load->model('transactions_model', 'transactions', '');
 		if( ($this->input->post('send-new-transaction-input') || $this->input->post('send-new-transaction-output')  ) && $this->input->request_method() == 'POST'){
 			if($this->input->post('send-new-transaction-input') != null){
-				$required_fields = array(
+				$required_fields = $user_role == 'admin' ?  array(
 					'event_date', 'deal', 'summa', 'komissia', 'type'
-				);
+				) : ['event_date', 'deal', 'summa', 'type'];
 			}elseif($this->input->post('send-new-transaction-output') != null){
 				$required_fields = array(
 					'event_date', 'deal', 'summa', 'type', 'course'

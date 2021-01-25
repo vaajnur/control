@@ -1,4 +1,3 @@
-<!-- EDIT company MODAL/FORM -->
 <div class="modal fade bd-example-modal-lg edit-company-modal modal-edit"
      tabindex="-1"
      role="dialog"

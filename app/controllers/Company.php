@@ -25,7 +25,7 @@ class Company extends Controller
 
 		if( ($this->input->post('send-new-company') || $this->input->post('send-edit-company') ) && $this->input->request_method() == 'POST'){
 			$required_fields = array('name');
-			$another_fields = array('inn', 'kpp', 'ogrn', 'payment_account', 'author');
+			$another_fields = array('inn', 'kpp', 'ogrn', 'author', 'comment');
 			$empty_fields = array_filter($required_fields, function($item){
 				return $this->input->post($item) == '';
 			});
@@ -33,7 +33,7 @@ class Company extends Controller
 				$data = [];
 				$all_fields = array_merge($required_fields, $another_fields);
 				array_walk($all_fields, function($item, $k) use(&$data){
-					if( in_array($item, ['name', 'inn', 'kpp', 'ogrn', 'payment_account']) ){
+					if( in_array($item, ['name', 'inn', 'kpp', 'ogrn']) ){
 						$data[$item] = Encrypt($this->input->post($item));
 					}elseif($item != 'author'){
 						$data[$item] = $this->input->post($item);

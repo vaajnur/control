@@ -1,4 +1,3 @@
-<!-- ADD company MODAL/FORM -->
 <div class="modal fade bd-example-modal-lg add-company-modal"
      tabindex="-1"
      role="dialog"
