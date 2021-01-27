@@ -147,7 +147,8 @@ $(function(){
 		$('.modal-edit').find('[name="inn"]').val(data.inn)
 		$('.modal-edit').find('[name="kpp"]').val(data.kpp)
 		$('.modal-edit').find('[name="ogrn"]').val(data.ogrn)
-		$('.modal-edit').find('[name="payment_account"]').val(data.payment_account)
+		// $('.modal-edit').find('[name="payment_account"]').val(data.payment_account)
+		$('.modal-edit').find('[name="comment"]').val(data.comment)
 		$('.modal-edit').find('[name="author[]"]').find('option').filter(function () { return data.author.indexOf($(this).val()) >= 0 ; }).attr('selected', true)		
 		// $('.modal-edit').find('[name="deal_docs_input"]').val(data.kontragent_name)
 		// $('.select2').select2({tag: true})
@@ -181,20 +182,40 @@ $(function(){
 	})
 
 
+	
+
 
 	// DELETE DEAL/COMPANY/KONTRAGENT
 	$('.card-box .align-items-center .fas.fa-trash-alt').on('click', function(){
-		var that = $(this)
-		$.post('', {
-			'send-delete-deal': 1, 
-			'send-delete-company': 1, 
-			'send-delete-kontragent': 1, 
-			'delete-client': 1, 
-			'id': $(this).attr('data-id')
-		}).done(function(resp){
-			that.closest('.card-box').remove()
-			// location.reload()
+		const that = $(this)
+		const itemId = $(this).attr('data-id')
+
+		$('#deleteModal').modal('show')
+		$('#deleteModal button.delete-product').unbind('click');
+		$('#deleteModal button.delete-product').on('click', function() {
+			$.post('', {
+				'send-delete-deal': 1, 
+				'send-delete-company': 1, 
+				'send-delete-kontragent': 1, 
+				'delete-client': 1, 
+				'id': itemId
+			}).done(function(resp){
+				that.closest('.card-box').remove()
+			})
+			$('#deleteModal').modal('hide')
 		})
+		
+		// var that = $(this)
+		// $.post('', {
+		// 	'send-delete-deal': 1, 
+		// 	'send-delete-company': 1, 
+		// 	'send-delete-kontragent': 1, 
+		// 	'delete-client': 1, 
+		// 	'id': $(this).attr('data-id')
+		// }).done(function(resp){
+		// 	that.closest('.card-box').remove()
+		// 	// location.reload()
+		// })
 	})
 
 	// DELETE DOCS
@@ -346,21 +367,26 @@ $(function(){
 			        [4, 'summa'],
 		        ]
 		    },
-		    buttons: {
+		     buttons: {
 		        edit: {
 		            class: 'btn btn-sm btn-primary',
 		            html: '<span class="mdi mdi-pencil"></span>',
 		            action: 'edit'
 		        },
 		        delete: {
-		            class: 'btn btn-sm btn-primary',
+		            class: 'btn btn-sm btn-danger',
 		            html: '<i class="fas fa-trash-alt"></i>',
 		            action: 'delete'
 		        },
+		        save: {
+		        	class: 'btn btn-sm btn-success',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        	action: 'save'
+		        },
 		        confirm: {
-			        class: 'btn btn-sm btn-danger',
-			        html: '<i class="mdi mdi-check"></i>',
-			    }
+		        	class: 'btn btn-sm btn-danger',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        }
 		    },
 		    onDraw: function() {
 		        console.log('onDraw()');
@@ -409,9 +435,18 @@ $(function(){
 		            action: 'edit'
 		        },
 		        delete: {
-		            class: 'btn btn-sm btn-primary',
+		            class: 'btn btn-sm btn-danger',
 		            html: '<i class="fas fa-trash-alt"></i>',
 		            action: 'delete'
+		        },
+		        save: {
+		        	class: 'btn btn-sm btn-success',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        	action: 'save'
+		        },
+		        confirm: {
+		        	class: 'btn btn-sm btn-danger',
+		        	html: '<span class="mdi mdi-check"></span>',
 		        }
 		    },
 		    onDraw: function() {

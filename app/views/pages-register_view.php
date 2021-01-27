@@ -45,10 +45,6 @@
                                 <form name="" action="" method="post" enctype="multipart/form-data">
 
                                     <div class="form-group">
-                                        <label for="fullname">Имя</label>
-                                        <input class="form-control" type="text" id="fullname" placeholder="Имя" name="name" required>
-                                    </div>
-                                    <div class="form-group">
                                         <label for="emailaddress">Логин</label>
                                         <input class="form-control" type="text" id="emailaddress" name="login" required placeholder="логин">
                                     </div>

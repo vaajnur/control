@@ -1,4 +1,3 @@
-<!-- ADD company MODAL/FORM -->
 <div class="modal fade bd-example-modal-lg add-company-modal"
      tabindex="-1"
      role="dialog"
@@ -98,7 +97,7 @@
                    data-parsley-required
                    >
           </div>
-          <div class="form-group col-md-6">
+          <!-- <div class="form-group col-md-6">
             <label for="checking-account2" class="col-form-label">Расчётный счёт:</label>
             <input type="text" 
                    class="form-control" 
@@ -115,7 +114,13 @@
                    data-parsley-pattern-message="РС должен содержать 20 цифр." 
                    data-parsley-required
                    >
-          </div>
+          </div> -->
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-12">
+              <label for="text" class="col-form-label">Комментарий</label>
+              <textarea class="form-control" rows="5" style="resize: none;" name="comment" id="text" placeholder="Введите комментарий"></textarea>
+            </div>
         </div>
 
         <div class="form-row">

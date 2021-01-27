@@ -17,7 +17,7 @@ class documents_model extends Model
 	}
 
 	public function getDocsByCompany(){
-		$res1 = $this->db->select('com.id, com.name as company_name, com.inn, com.kpp, com.ogrn, com.payment_account, group_concat(distinct doc.name  SEPARATOR "^") as doc_name, group_concat(distinct doc2.name  SEPARATOR "^") as doc2_name, group_concat(distinct doc.path  SEPARATOR "^") as doc_path, group_concat(distinct doc2.path  SEPARATOR "^") as doc2_path')
+		$res1 = $this->db->select('com.id, com.name as company_name, group_concat(distinct doc.name  SEPARATOR "^") as doc_name, group_concat(distinct doc2.name  SEPARATOR "^") as doc2_name, group_concat(distinct doc.path  SEPARATOR "^") as doc_path, group_concat(distinct doc2.path  SEPARATOR "^") as doc2_path')
          ->from('company as com')
          ->join('deal as d', 'com.id=d.company', 'left')
 	     ->join('document as doc', 'd.id=doc.deal', 'left')

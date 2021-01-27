@@ -19,7 +19,7 @@ define('APP_DIR', ROOT_DIR .'app/');
 define('PUBLIC_DIR', rtrim(BASE_DIR, '/') . '/public/');
 define('VERSION', '1.1.4');
 define('DIRECT', true);
-define('ENVIRONMENT', 'development'); // production | development
+define('ENVIRONMENT', 'production'); // production | development
 
 // log1
 // Error Reporting

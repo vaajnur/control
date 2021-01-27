@@ -2,7 +2,7 @@ sftp-config.json
 srv_arkvision_db.sql
 vendor
 system
-*.html
 README.md
 adminer.php
 db.php
+index.php

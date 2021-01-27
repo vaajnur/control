@@ -50,7 +50,7 @@ class login extends Controller
 		if($this->input->post('send-register') && $this->input->request_method() == 'POST'){
 			$this->load->model('Login_model', 'login', '');
 			$required_fields = array('login', 'password', 'agree');
-			$another_fields = array('name');			
+			$another_fields = array();			
 			$empty_fields = array_filter($required_fields, function($item){
 				return $this->input->post($item) == '';
 			});
@@ -66,6 +66,7 @@ class login extends Controller
 				});
 				unset($data['agree']);
 				// var_dump($data);
+				$data['role'] = 'admin';
 				$res = $this->login->registerUser($data);
 				if($res > 0){
 					$data1['mess']['text'] = 'Register success!';

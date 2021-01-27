@@ -1,8 +1,8 @@
 #!/bin/bash
 
 name=$1
-controller='app/controllers/'$name'.php'
-model='app/models/'$name'_model.php'
+controller='app/controllers/'${name^}'.php'
+model='app/models/'${name^}'_model.php'
 view='app/views/'$name'_view.php'
 
 		if ! echo "<?php defined('DIRECT') OR exit('No direct script access allowed');
@@ -102,3 +102,6 @@ class ${name}_model extends Model
 		else
 			echo -e $"\n view Created\n"
 		fi
+
+
+echo 'please add route for final actions!'
