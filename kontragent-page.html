@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Starter page | Adminto - Responsive Bootstrap 4 Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+  <meta content="Coderthemes" name="author" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- App favicon -->
+  <link rel="shortcut icon" href="assets/images/favicon.ico">
+  <!-- Bootstrap Css -->
+  <link href="assets/css/bootstrap.min.css" id="bootstrap-stylesheet" rel="stylesheet" type="text/css" />
+  <!-- Icons Css -->
+  <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+  <!-- App Css-->
+  <link href="assets/css/app.min.css" id="app-stylesheet" rel="stylesheet" type="text/css" />
+
+  <link href="assets/libs/dropify/dropify.min.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+
+<body data-layout="horizontal" data-topbar="dark">
+
+<div id="wrapper">
+  <!-- Navigation Bar-->
+  <header id="topnav">
+
+      <div class="topbar-menu pt-2 pb-2">
+          <div class="container-fluid d-flex align-items-center justify-content-between">
+              <div id="navigation">
+                  <!-- Navigation Menu-->
+                  <ul class="navigation-menu">
+
+                      <li class="has-submenu">
+                          <a href="index.html">Главная страница</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="transactions.html">Транзакции</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="clients.html">Клиенты</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="company.html">Компании</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="kontragenty.html">Контрагенты</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="documents.html">Документы</a>
+                      </li>
+
+                  </ul>
+                  <!-- End navigation menu -->
+
+                  <div class="clearfix"></div>
+              </div>
+              <ul class="list-unstyled topnav-menu float-right mb-0 d-flex d-lg-block align-items-center justify-content-between">
+                  <li class="dropdown notification-list">
+                      <!-- Mobile menu toggle-->
+                      <a class="navbar-toggle nav-link">
+                          <div class="lines">
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                          </div>
+                      </a>
+                      <!-- End mobile menu toggle-->
+                  </li>
+                  <li class="dropdown notification-list">
+                      <a class="nav-link dropdown-toggle nav-user mr-0 waves-effect" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                          <img src="assets/images/users/user-1.jpg" alt="user-image" class="rounded-circle">
+                          <span class="pro-user-name ml-1">
+                              Nowak <i class="mdi mdi-chevron-down"></i>
+                          </span>
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-right profile-dropdown ">
+                          <!-- item-->
+                          <div class="dropdown-header noti-title">
+                              <h6 class="text-overflow m-0">Welcome !</h6>
+                          </div>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-user"></i>
+                              <span>My Account</span>
+                          </a>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-settings"></i>
+                              <span>Settings</span>
+                          </a>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-lock"></i>
+                              <span>Lock Screen</span>
+                          </a>
+
+                          <div class="dropdown-divider"></div>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-log-out"></i>
+                              <span>Logout</span>
+                          </a>
+
+                      </div>
+                  </li>
+              </ul>
+          </div>
+      </div>
+
+  </header>
+  <!-- End Navigation Bar-->
+
+  <div class="content-page">
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+              <h4 class="page-title">Контрагент - ООО "Название"</h4>
+              <div class="page-title-right">
+                <button
+                        type="button"
+                        class="btn btn-primary waves-effect width-md waves-light"
+                        data-toggle="modal"
+                        data-target=".edit-kontragent-modal"
+                >Редактировать
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="card-box h-100">
+              <h4 class="header-title pb-3">Юридическая информация</h4>
+              <div class="mb-3">ИНН: 631894234507</div>
+              <div class="mb-3">КПП: 631153001</div>
+              <div class="mb-3">ОГРН: 1166377950464</div>
+              <div class="mb-3">Расчётный счёт: 11122333455556666666</div>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="card-box h-100">
+              <h4 class="header-title pb-3">Документы</h4>
+              <div class="row pt-2">
+                <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                  <div class="document-block-icon-wrap">
+                    <i class="far fa-file-pdf fa-4x d-block"></i>
+                    <i class="fas fa-trash-alt document-block-close"></i>
+                  </div>
+                  <div class="pt-1 document-block-title">Регистрация</div>
+                </div>
+                <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                  <div class="document-block-icon-wrap">
+                    <i class="far fa-file-pdf fa-4x d-block"></i>
+                    <i class="fas fa-trash-alt document-block-close"></i>
+                  </div>
+                  <div class="pt-1 document-block-title">Регистрация</div>
+                </div>
+                <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                  <div class="document-block-icon-wrap">
+                    <i class="far fa-file-pdf fa-4x d-block"></i>
+                    <i class="fas fa-trash-alt document-block-close"></i>
+                  </div>
+                  <div class="pt-1 document-block-title">Регистрация</div>
+                </div>
+                <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                  <div class="document-block-icon-wrap">
+                    <i class="far fa-file-pdf fa-4x d-block"></i>
+                    <i class="fas fa-trash-alt document-block-close"></i>
+                  </div>
+                  <div class="pt-1 document-block-title">Регистрация</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+              <h5 class="page-title">Список сделок</h5>
+              <div class="page-title-right">
+                <button
+                        type="button"
+                        class="btn btn-primary waves-effect width-md waves-light"
+                        data-toggle="modal"
+                        data-target=".add-deal-modal"
+                >Добавить сделку
+                </button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-centered mb-0 table-editable-deals">
+                        <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Дата</th>
+                          <th>Клиент</th>
+                          <th>Компания</th>
+                          <th>Сумма</th>
+                          <th>Документы на вход\выход</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>1</td>
+                          <td>16.10.2020</td>
+                          <td>Имя клиента</td>
+                          <td>ООО “Название компании”</td>
+                          <td>15 000 р.</td>
+                          <td>3\2</td>
+                        </tr>
+                        <tr>
+                          <td>1</td>
+                          <td>16.10.2020</td>
+                          <td>Имя клиента</td>
+                          <td>ООО “Название компании”</td>
+                          <td>15 000 р.</td>
+                          <td>3\2</td>
+                        </tr>
+                        <tr>
+                          <td>1</td>
+                          <td>16.10.2020</td>
+                          <td>Имя клиента</td>
+                          <td>ООО “Название компании”</td>
+                          <td>15 000 р.</td>
+                          <td>3\2</td>
+                        </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+              <h5 class="page-title">Список транзакций</h5>
+            </div>
+            <ul class="nav nav-tabs transactions-tabs nav-justified border-0">
+              <li class="nav-item">
+                <a href="#home4" data-toggle="tab" aria-expanded="false"
+                   class="nav-link border-right-0 active border-right-radius-0">
+                  <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Транзакции вход</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#profile4" data-toggle="tab" aria-expanded="true" class="nav-link border-left-radius-0">
+                  <span class="d-block d-sm-none"><i class="far fa-user"></i></span>
+                  <span class="d-none d-sm-block">Транзакции выход</span>
+                </a>
+              </li>
+            </ul>
+            <div class="tab-content border-0 p-0">
+              <div role="tabpanel" class="tab-pane fade active show" id="home4">
+                <br>
+                <div class="row">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-body">
+                        <div class="table-responsive">
+                          <table class="table table-centered mb-0 table-editable">
+                            <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Дата проведения</th>
+                              <th>Клиент</th>
+                              <th>Компания</th>
+                              <th>Контрагент</th>
+                              <th>Сделка</th>
+                              <th>Основание (документ)</th>
+                              <th>Сумма</th>
+                              <th>Комиссия</th>
+                              <th>Комментарий</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr>
+                              <td>1</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>2</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>3</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>4</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div role="tabpanel" class="tab-pane fade" id="profile4">
+                <br>
+                <div class="row">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-body">
+                        <div class="table-responsive">
+                          <table class="table table-centered mb-0 table-editable">
+                            <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Дата проведения</th>
+                              <th>Клиент</th>
+                              <th>Компания</th>
+                              <th>Контрагент</th>
+                              <th>Сделка</th>
+                              <th>Основание (документ)</th>
+                              <th>Сумма</th>
+                              <th>Комиссия</th>
+                              <th>Комментарий</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr>
+                              <td>1</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>2</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>3</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            <tr>
+                              <td>4</td>
+                              <td>Дата</td>
+                              <td>Имя</td>
+                              <td>ООО “Название”</td>
+                              <td>ООО ”Название”</td>
+                              <td>Название сделки</td>
+                              <td>Договор № 213123 от 12.12.2020</td>
+                              <td>30 000 р.</td>
+                              <td>3 000 р.</td>
+                              <td>Текст</td>
+                            </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-6">
+            2016 - 2020 &copy;
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ADD KONTRAGENT MODAL/FORM -->
+<div class="modal fade bd-example-modal-lg add-kontragent-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Добавить контрагента</h2>
+      <br>
+      <form id="add-kontragent-form">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="company" class="col-form-label">Название компании</label>
+            <input type="text" class="form-control" name="company" id="company" placeholder='ООО "Название компании"'>
+          </div>
+          <div class="col-12"><label class="col-form-label">Юридическая информация</label></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="inn" class="col-form-label">ИНН:</label>
+            <input type="number" class="form-control" name="inn" id="inn" placeholder="631894234507">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="kpp" class="col-form-label">КПП:</label>
+            <input type="number" class="form-control" name="kpp" id="kpp" placeholder="631153001">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="ogrn" class="col-form-label">ОГРН:</label>
+            <input type="number" class="form-control" name="ogrn" id="ogrn" placeholder="631894234507">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="checking-account2" class="col-form-label">Расчётный счёт:</label>
+            <input type="number" class="form-control" name="checking-account" id="checking-account2"
+                   placeholder="631153001">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label class="col-form-label">Добавить документы</label>
+            <ul class="nav nav-tabs nav-justified border-0">
+              <li class="nav-item">
+                <a href="#home2" data-toggle="tab" aria-expanded="false"
+                   class="nav-link border-right-0 active border-right-radius-0">
+                  <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">На вход</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#profile2" data-toggle="tab" aria-expanded="true" class="nav-link border-left-radius-0">
+                  <span class="d-block d-sm-none"><i class="far fa-user"></i></span>
+                  <span class="d-none d-sm-block">На выход</span>
+                </a>
+              </li>
+            </ul>
+            <div class="tab-content border-0 p-0">
+              <div role="tabpanel" class="tab-pane fade active show" id="home2">
+                <br>
+                <input id="in-enter" type="file" class="dropify" data-allowed-file-extensions="pdf"
+                       data-max-file-size="5M"/>
+                <!--<div class="row pt-4 pb-4">
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <button type="button" class="btn btn-block btn&#45;&#45;md btn-primary waves-effect waves-light">Добавить
+                    </button>
+                  </div>
+                </div>-->
+              </div>
+              <div role="tabpanel" class="tab-pane fade" id="profile2">
+                <br>
+                <input id="in-exit" type="file" class="dropify" data-allowed-file-extensions="pdf"
+                       data-max-file-size="5M"/>
+                <!-- <div class="row pt-4 pb-4">
+                   <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                     <div class="document-block-icon-wrap">
+                       <i class="far fa-file-pdf fa-4x d-block"></i>
+                       <i class="fas fa-trash-alt document-block-close"></i>
+                     </div>
+                     <div class="pt-1 document-block-title">Регистрация</div>
+                   </div>
+                   <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                     <div class="document-block-icon-wrap">
+                       <i class="far fa-file-pdf fa-4x d-block"></i>
+                       <i class="fas fa-trash-alt document-block-close"></i>
+                     </div>
+                     <div class="pt-1 document-block-title">Регистрация</div>
+                   </div>
+                   <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                     <div class="document-block-icon-wrap">
+                       <i class="far fa-file-pdf fa-4x d-block"></i>
+                       <i class="fas fa-trash-alt document-block-close"></i>
+                     </div>
+                     <div class="pt-1 document-block-title">Регистрация</div>
+                   </div>
+                   <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                     <div class="document-block-icon-wrap">
+                       <i class="far fa-file-pdf fa-4x d-block"></i>
+                       <i class="fas fa-trash-alt document-block-close"></i>
+                     </div>
+                     <div class="pt-1 document-block-title">Регистрация</div>
+                   </div>
+                 </div>
+                 <div class="form-row">
+                   <div class="form-group col-12">
+                     <button type="button" class="btn btn-block btn&#45;&#45;md btn-primary waves-effect waves-light">Добавить
+                     </button>
+                   </div>
+                 </div>-->
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Добавить компанию
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+<!-- EDIT KONTRAGENT MODAL/FORM -->
+<div class="modal fade bd-example-modal-lg edit-kontragent-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Редактировать контрагента</h2>
+      <br>
+      <form id="edit-kontragent-form">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="company1" class="col-form-label">Название контрагента</label>
+            <input type="text" class="form-control" name="company" id="company1" placeholder='ООО "Название компании"'>
+          </div>
+          <div class="col-12"><label class="col-form-label">Юридическая информация</label></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="inn1" class="col-form-label">ИНН:</label>
+            <input type="number" class="form-control" name="inn" id="inn1" placeholder="631894234507">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="kpp1" class="col-form-label">КПП:</label>
+            <input type="number" class="form-control" name="kpp" id="kpp1" placeholder="631153001">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="ogrn1" class="col-form-label">ОГРН:</label>
+            <input type="number" class="form-control" name="ogrn" id="ogrn1" placeholder="631894234507">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="checking-account" class="col-form-label">Расчётный счёт:</label>
+            <input type="number" class="form-control" name="checking-account" id="checking-account"
+                   placeholder="631153001">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-12">
+            <label class="col-form-label">Добавить документы</label>
+            <ul class="nav nav-tabs nav-justified border-0">
+              <li class="nav-item">
+                <a href="#home3" data-toggle="tab" aria-expanded="false"
+                   class="nav-link border-right-0 active border-right-radius-0">
+                  <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">На вход</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#profile3" data-toggle="tab" aria-expanded="true" class="nav-link border-left-radius-0">
+                  <span class="d-block d-sm-none"><i class="far fa-user"></i></span>
+                  <span class="d-none d-sm-block">На выход</span>
+                </a>
+              </li>
+            </ul>
+            <div class="tab-content border-0 p-0">
+              <div role="tabpanel" class="tab-pane fade active show" id="home3">
+                <br>
+                <input id="in-enter1" type="file" class="dropify" data-allowed-file-extensions="pdf"
+                       data-max-file-size="5M"/>
+                <!--<div class="row pt-4 pb-4">
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <button type="button" class="btn btn-block btn&#45;&#45;md btn-primary waves-effect waves-light">Добавить
+                    </button>
+                  </div>
+                </div>-->
+              </div>
+              <div role="tabpanel" class="tab-pane fade" id="profile3">
+                <br>
+                <input id="in-exit1" type="file" class="dropify" data-allowed-file-extensions="pdf"
+                       data-max-file-size="5M"/>
+                <!--<div class="row pt-4 pb-4">
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                  <div class="col-sm-3 mb-2 mb-md-0 text-center document-block">
+                    <div class="document-block-icon-wrap">
+                      <i class="far fa-file-pdf fa-4x d-block"></i>
+                      <i class="fas fa-trash-alt document-block-close"></i>
+                    </div>
+                    <div class="pt-1 document-block-title">Регистрация</div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <button type="button" class="btn btn-block btn&#45;&#45;md btn-primary waves-effect waves-light">Добавить
+                    </button>
+                  </div>
+                </div>-->
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Сохранить</button>
+        <button type="submit" class="btn btn-block btn--md btn-danger waves-effect waves-light">Удалить</button>
+      </form>
+    </div>
+  </div>
+</div>
+<!--  ADD DEAL MODAL/FORM -->
+<div class="modal fade bd-example-modal-lg add-deal-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Добавить сделку</h2>
+      <br>
+      <form id="add-deal-form">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="inputDate1" class="col-form-label">Дата</label>
+            <input class="form-control" id="inputDate1" type="date" name="date" required="">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="client-name" class="col-form-label">Клиент</label>
+            <input type="text" class="form-control" name="client-name" id="client-name" placeholder="Имя клиента"
+                   required="">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="company-name" class="col-form-label">Компания</label>
+            <input class="form-control" id="company-name" type="text" name="company-name"
+                   placeholder='ООО "Название компании"' required="">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="sum" class="col-form-label">Сумма</label>
+            <input type="number" class="form-control" name="sum" id="sum" placeholder="10 000р." required="">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="docs" class="col-form-label">Документы на вход\выход</label>
+            <input type="number" class="form-control" name="docs" id="docs" placeholder="3/2" required="">
+          </div>
+        </div>
+        <button
+                type="submit"
+                class="btn btn-block btn--md btn-primary waves-effect waves-light">Добавить сделку
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<!--  EDIT DEAL MODAL/FORM -->
+<div class="modal fade bd-example-modal-lg edit-deal-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Редактировать сделку</h2>
+      <br>
+      <form id="edit-deal-form">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="inputDate2" class="col-form-label">Дата</label>
+            <input class="form-control" id="inputDate2" type="date" name="date" required="">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="client-name2" class="col-form-label">Клиент</label>
+            <input type="text" class="form-control" name="client-name" id="client-name2" placeholder="Имя клиента"
+                   required="">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="company-name2" class="col-form-label">Компания</label>
+            <input class="form-control" id="company-name2" type="text" name="company-name"
+                   placeholder='ООО "Название компании"' required="">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="sum2" class="col-form-label">Сумма</label>
+            <input type="number" class="form-control" name="sum" id="sum2" placeholder="10 000р." required="">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="docs2" class="col-form-label">Документы на вход\выход</label>
+            <input type="number" class="form-control" name="docs" id="docs2" placeholder="3/2" required="">
+          </div>
+        </div>
+        <button
+                type="submit"
+                class="btn btn-block btn--md btn-primary waves-effect waves-light">Сохранить
+        </button>
+        <button
+                type="submit"
+                class="btn btn-block btn--md btn-danger waves-effect waves-light">Удалить
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/vendor.min.js"></script>
+<script src="assets/libs/jquery-tabledit/jquery.tabledit.min.js"></script>
+<script src="assets/js/pages/tabledit.init.js"></script>
+<script src="assets/libs/jquery-knob/jquery.knob.min.js"></script>
+<script src="assets/libs/dropify/dropify.min.js"></script>
+<script src="assets/js/pages/form-fileupload.init.js"></script>
+<script src="assets/js/app.min.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ class ClientsCompany_model extends Model
 
 	public function getCompany($user_id)
 	{
-		$res = $this->db->select('com.id, com.name, com.inn, com.kpp, com.ogrn, com.payment_account, com.author, count(DISTINCT d.id) as deal_count, count(DISTINCT tr_in.id) as transin_count, count(DISTINCT tr_out.id) as transout_count')
+		$res = $this->db->select('com.id, com.name, com.inn, com.kpp, com.ogrn, com.comment, com.author, count(DISTINCT d.id) as deal_count, count(DISTINCT tr_in.id) as transin_count, count(DISTINCT tr_out.id) as transout_count')
          ->from('clients_company as com')
          ->join('deal as d', 'com.id=d.clients_company', 'left')
 	     ->join('transactions as tr_in', 'd.id=tr_in.deal AND tr_in.type="input"', 'left')

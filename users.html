@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Starter page | Adminto - Responsive Bootstrap 4 Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+  <meta content="Coderthemes" name="author" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- App favicon -->
+  <link rel="shortcut icon" href="assets/images/favicon.ico">
+  <!-- Bootstrap Css -->
+  <link href="assets/css/bootstrap.min.css" id="bootstrap-stylesheet" rel="stylesheet" type="text/css" />
+  <!-- Icons Css -->
+  <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+  <!-- App Css-->
+  <link href="assets/css/app.min.css" id="app-stylesheet" rel="stylesheet" type="text/css" />
+
+  <link href="assets/libs/dropify/dropify.min.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+
+<body data-layout="horizontal" data-topbar="dark">
+
+<div id="wrapper">
+  <!-- Navigation Bar-->
+  <header id="topnav">
+
+      <div class="topbar-menu pt-2 pb-2">
+          <div class="container-fluid d-flex align-items-center justify-content-between">
+              <div id="navigation">
+                  <!-- Navigation Menu-->
+                  <ul class="navigation-menu">
+
+                      <li class="has-submenu">
+                          <a href="index.html">Главная страница</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="transactions.html">Транзакции</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="clients.html">Клиенты</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="company.html">Компании</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="kontragenty.html">Контрагенты</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="documents.html">Документы</a>
+                      </li>
+
+                  </ul>
+                  <!-- End navigation menu -->
+
+                  <div class="clearfix"></div>
+              </div>
+              <ul class="list-unstyled topnav-menu float-right mb-0 d-flex d-lg-block align-items-center justify-content-between">
+                  <li class="dropdown notification-list">
+                      <!-- Mobile menu toggle-->
+                      <a class="navbar-toggle nav-link">
+                          <div class="lines">
+                              <span></span>
+                              <span></span>
+                              <span></span>
+                          </div>
+                      </a>
+                      <!-- End mobile menu toggle-->
+                  </li>
+                  <li class="dropdown notification-list">
+                      <a class="nav-link dropdown-toggle nav-user mr-0 waves-effect" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                          <img src="assets/images/users/user-1.jpg" alt="user-image" class="rounded-circle">
+                          <span class="pro-user-name ml-1">
+                              Nowak <i class="mdi mdi-chevron-down"></i>
+                          </span>
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-right profile-dropdown ">
+                          <!-- item-->
+                          <div class="dropdown-header noti-title">
+                              <h6 class="text-overflow m-0">Welcome !</h6>
+                          </div>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-user"></i>
+                              <span>My Account</span>
+                          </a>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-settings"></i>
+                              <span>Settings</span>
+                          </a>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-lock"></i>
+                              <span>Lock Screen</span>
+                          </a>
+
+                          <div class="dropdown-divider"></div>
+
+                          <!-- item-->
+                          <a href="javascript:void(0);" class="dropdown-item notify-item">
+                              <i class="fe-log-out"></i>
+                              <span>Logout</span>
+                          </a>
+
+                      </div>
+                  </li>
+              </ul>
+          </div>
+      </div>
+
+  </header>
+  <!-- End Navigation Bar-->
+
+  <div class="content-page">
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+              <h4 class="page-title">Пользователи</h4>
+              <div class="page-title-right">
+                <button
+                    type="button"
+                    data-toggle='modal'
+                    data-target='.modal-add-user'
+                    class="btn btn-block btn--md btn-primary waves-effect waves-light add-user-btn">Добавить
+              пользователя
+            </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class='row'>
+          <div class='col-12 pt-2'>
+            <div class='card-box'>
+              <table id="datatable-clients"
+                     class="table w-100 table-bordered dt-responsive nowrap dataTable no-footer dtr-inline">
+                <thead>
+                <tr>
+                  <th>Логин</th>
+                  <th>Роль</th>
+                  <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <td>Логин</td>
+                  <td>Роль</td>
+                  <td class='text-right'>
+                    <button class='btn btn-icon btn-xs btn-success ml-1 edit-user-btn'
+                            data-toggle='modal'
+                            data-target='.modal-edit-user'
+                    >
+                      <i class='mdi mdi-pencil'></i>
+                    </button>
+                    <button class='btn btn-icon btn-xs btn-danger ml-1 delete-user-btn'>
+                      <i class='fas fa-trash-alt'></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Логин</td>
+                  <td>Роль</td>
+                  <td class='text-right'>
+                    <button class='btn btn-icon btn-xs btn-success ml-1 edit-user-btn'
+                            data-toggle='modal'
+                            data-target='.modal-edit-user'
+                    >
+                      <i class='mdi mdi-pencil'></i>
+                    </button>
+                    <button class='btn btn-icon btn-xs btn-danger ml-1 delete-user-btn'>
+                      <i class='fas fa-trash-alt'></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Логин</td>
+                  <td>Роль</td>
+                  <td class='text-right'>
+                    <button class='btn btn-icon btn-xs btn-success ml-1 edit-user-btn'
+                            data-toggle='modal'
+                            data-target='.modal-edit-user'
+                    >
+                      <i class='mdi mdi-pencil'></i>
+                    </button>
+                    <button class='btn btn-icon btn-xs btn-danger ml-1 delete-user-btn'>
+                      <i class='fas fa-trash-alt'></i>
+                    </button>
+                  </td>
+                </tr>
+                
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+
+
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-6">
+            2016 - 2020 &copy;
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- modal ADD USER -->
+<div class="modal fade bd-example-modal-lg modal-add-user"
+     tabindex="-1"
+     style="display: none;"
+     aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content p-4 mh-100 h-100">
+      <div class="float-right">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <h3 class="text-center">Добавить пользователя</h3>
+      <br>
+      <form>
+        <div class='row'>
+          <div class='col-12'>
+            <div class="form-row">
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Логин:</label>
+                <input name='login' type="text" class="form-control" placeholder="Логин">
+              </div>
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Пароль:</label>
+                <input name='password' type="password" class="form-control" placeholder="Пароль">
+              </div>
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Роль:</label>
+                <select class="custom-select">
+                  <option selected="">Роль</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+              </select>
+              </div>
+              <div class="form-group w-100 pt-2">
+                <button class='btn btn-block btn-primary'>Сохранить</button>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- modal EDIT USER -->
+<div class="modal fade bd-example-modal-lg modal-edit-user"
+     tabindex="-1"
+     style="display: none;"
+     aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content p-4 mh-100 h-100">
+      <div class="float-right">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <h3 class="text-center">Редактировать пользователя</h3>
+      <br>
+      <form>
+        <div class='row'>
+          <div class='col-12'>
+            <div class="form-row">
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Логин:</label>
+                <input name='login' type="text" class="form-control" placeholder="Логин">
+              </div>
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Пароль:</label>
+                <input name='password' type="password" class="form-control" placeholder="Пароль">
+              </div>
+              <div class="form-group w-100">
+                <label class="col-form-label w-100">Роль:</label>
+                <select class="custom-select">
+                  <option selected="">Роль</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+              </select>
+              </div>
+              <div class="form-group w-100 pt-2">
+                <button class='btn btn-block btn-primary'>Сохранить</button>
+                </button>
+                <button class='btn btn-block btn-danger'>Отменить</button>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+
+<!--  -->
+
+<div class="modal fade bd-example-modal-lg add-transaction-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Добавить транзакцию</h2>
+      <br>
+      <div class="row">
+        <div class="col-12">
+          <ul class="nav nav-tabs nav-justified border-0">
+            <li class="nav-item">
+              <a href="#tab-transaction-1" data-toggle="tab" aria-expanded="false"
+                 class="nav-link border-right-0 active border-right-radius-0">
+                <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                <span class="d-none d-sm-block">Транзакции вход</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-transaction-2" data-toggle="tab" aria-expanded="true" class="nav-link border-left-radius-0">
+                <span class="d-block d-sm-none"><i class="far fa-user"></i></span>
+                <span class="d-none d-sm-block">Транзакции выход</span>
+              </a>
+            </li>
+          </ul>
+          <div class="tab-content border-0 p-0">
+            <div role="tabpanel" class="tab-pane fade active show" id="tab-transaction-1">
+              <br>
+              <form id="add-transaction-form-enter">
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="inputDate1" class="col-form-label">Дата проведения</label>
+                    <input class="form-control" id="inputDate1" type="date" name="date" required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="deal-name" class="col-form-label">Сделка</label>
+                    <input type="text" class="form-control" name="deal-name" id="deal-name"
+                           placeholder="Название сделки"
+                           required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="sum" class="col-form-label">Сумма</label>
+                    <input type="number" class="form-control" name="company" id="sum" placeholder="115 000 р." required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="commission" class="col-form-label">Комиссия</label>
+                    <input type="number" class="form-control" name="contr-agent" id="commission"
+                           placeholder='3 000p.' required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <label for="text" class="col-form-label">Комментарий</label>
+                    <textarea class="form-control" rows="5" style="resize: none;" name="text" id="text" placeholder="Текст"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Добавить
+                    транзакцию
+                </button>
+              </form>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="tab-transaction-2">
+              <br>
+                <form id="add-transaction-form-outer">
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="inputDate2" class="col-form-label">Дата проведения</label>
+                            <input class="form-control" id="inputDate2" type="date" name="date" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="deal-name2" class="col-form-label">Сделка</label>
+                            <input type="text" class="form-control" name="deal-name" id="deal-name2"
+                                   placeholder="Название сделки"
+                                   required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="sum2" class="col-form-label">Сумма</label>
+                            <input type="number" class="form-control" name="company" id="sum2" placeholder="115 000 р." required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="course" class="col-form-label">Курс</label>
+                            <input type="number" class="form-control" name="contr-agent" id="course"
+                                   placeholder='78.78' required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-12">
+                            <label for="text2" class="col-form-label">Комментарий</label>
+                            <textarea class="form-control" rows="5" style="resize: none;" name="text" id="text2" placeholder="Текст"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Добавить
+                        транзакцию
+                    </button>
+                </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade bd-example-modal-lg edit-transaction-modal"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-4">
+      <div class="float-right">
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <h2 class="text-center">Редактировать транзакцию</h2>
+      <br>
+      <div class="row">
+        <div class="col-12">
+          <ul class="nav nav-tabs nav-justified border-0">
+            <li class="nav-item">
+              <a href="#tab-transaction-11" data-toggle="tab" aria-expanded="false"
+                 class="nav-link border-right-0 active border-right-radius-0">
+                <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                <span class="d-none d-sm-block">Транзакции вход</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-transaction-22" data-toggle="tab" aria-expanded="true" class="nav-link border-left-radius-0">
+                <span class="d-block d-sm-none"><i class="far fa-user"></i></span>
+                <span class="d-none d-sm-block">Транзакции выход</span>
+              </a>
+            </li>
+          </ul>
+          <div class="tab-content border-0 p-0">
+            <div role="tabpanel" class="tab-pane fade active show" id="tab-transaction-11">
+              <br>
+              <form id="edit-transaction-form-enter">
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="inputDate3" class="col-form-label">Дата проведения</label>
+                    <input class="form-control" id="inputDate3" type="date" name="date" required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="deal" class="col-form-label">Сделка</label>
+                    <input type="text" class="form-control" name="deal" id="deal"
+                           placeholder="Название сделки"
+                           required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="summ" class="col-form-label">Сумма</label>
+                    <input type="number" class="form-control" name="company" id="summ" placeholder="115 000 р." required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="commissions" class="col-form-label">Комиссия</label>
+                    <input type="number" class="form-control" name="commissions" id="commissions"
+                           placeholder='3 000p.' required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <label for="text1" class="col-form-label">Комментарий</label>
+                    <textarea class="form-control" rows="5" style="resize: none;" name="text" id="text1" placeholder="Текст"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Добавить
+                  транзакцию
+                </button>
+              </form>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="tab-transaction-22">
+              <br>
+              <form id="edit-transaction-form-outer">
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="inputDate4" class="col-form-label">Дата проведения</label>
+                    <input class="form-control" id="inputDate4" type="date" name="date" required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="deal1" class="col-form-label">Сделка</label>
+                    <input type="text" class="form-control" name="deal" id="deal1"
+                           placeholder="Название сделки"
+                           required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="sum1" class="col-form-label">Сумма</label>
+                    <input type="number" class="form-control" name="sum" id="sum1" placeholder="115 000 р." required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="course1" class="col-form-label">Курс</label>
+                    <input type="number" class="form-control" name="course" id="course1"
+                           placeholder='78.78' required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group col-12">
+                    <label for="text3" class="col-form-label">Комментарий</label>
+                    <textarea class="form-control" rows="5" style="resize: none;" name="text" id="text3" placeholder="Текст"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-block btn--md btn-primary waves-effect waves-light">Сохранить
+                </button>
+                <button type="submit" class="btn btn-block btn--md btn-danger waves-effect waves-light">Удалить</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/vendor.min.js"></script>
+<script src="assets/libs/jquery-tabledit/jquery.tabledit.min.js"></script>
+<script src="assets/js/pages/tabledit.init.js"></script>
+<script src="assets/libs/jquery-knob/jquery.knob.min.js"></script>
+<script src="assets/libs/dropify/dropify.min.js"></script>
+<script src="assets/js/pages/form-fileupload.init.js"></script>
+<script src="assets/js/app.min.js"></script>
+
+</body>
+</html>

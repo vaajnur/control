@@ -31,7 +31,8 @@
               <div class="mb-3">ИНН: <?=$company->inn;?></div>
               <div class="mb-3">КПП: <?=$company->kpp;?></div>
               <div class="mb-3">ОГРН: <?=$company->ogrn;?></div>
-              <div class="mb-3">Расчётный счёт: <?=$company->payment_account;?></div>
+              <!-- <div class="mb-3">Расчётный счёт: <?//=$company->payment_account;?></div> -->
+              <div class="mb-3">Комментарий: <?=$company->comment;?></div>
             </div>
           </div>
           <div class="col-xl-6">

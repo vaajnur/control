@@ -64,7 +64,7 @@ class ClientsCompany extends Controller
 						$file['clients_company'] = $res;
 						$file_id[] = $this->clients_company->addDocs($file);
 					}
-					if($_FILES['company_docs_output']['error'] == 0){
+					/*if($_FILES['company_docs_output']['error'] == 0){
 						$file = [];
 						$this->upload->handle($_FILES['company_docs_output']);
 						$file['name'] = Encrypt($_FILES['company_docs_output']['name']);
@@ -72,7 +72,7 @@ class ClientsCompany extends Controller
 						$file['type'] = 'output';
 						$file['clients_company'] = $res;
 						$file_id[] = $this->clients_company->addDocs($file);
-					}
+					}*/
 
 					$data1['mess']['text'] = 'insert success!';
 					$data1['mess']['type'] = 'success';

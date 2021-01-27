@@ -62,7 +62,7 @@ class companypage extends Controller
 						$file['company'] = $res;
 						$file_id[] = $this->company->addDocs($file);
 					}
-					if($_FILES['company_docs_output']['error'] == 0){
+					/*if($_FILES['company_docs_output']['error'] == 0){
 						$file = [];
 						$this->upload->handle($_FILES['company_docs_output']);
 						$file['name'] = Encrypt($_FILES['company_docs_output']['name']);
@@ -70,7 +70,7 @@ class companypage extends Controller
 						$file['type'] = 'output';
 						$file['company'] = $res;
 						$file_id[] = $this->company->addDocs($file);
-					}
+					}*/
 
 					$data1['mess']['text'] = 'insert success!';
 					$data1['mess']['type'] = 'success';
