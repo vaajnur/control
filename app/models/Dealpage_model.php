@@ -4,9 +4,9 @@ class dealpage_model extends Model
 {
 
 	public function getDealById($id){
-		$res = $this->db->select('t1.id, t1.name as deal_name, t1.date_create, t1.summa, t1.komissia, t2.name as client_name, t3.name as company_name, t4.name as kontragent_name, t5.name as clients_company_name')
+		$res = $this->db->select('t1.id, t1.name as deal_name, t1.date_create, t1.summa, t1.komissia, t2.name as clients_company_name, t3.name as company_name, t4.name as kontragent_name, t5.name as clients_company_name')
          ->from('deal as t1')
-         ->join('client as t2', 't1.client=t2.id', 'left')
+         ->join('clients_company as t2', 't1.clients_company=t2.id', 'left')
          ->join('company as t3', 't1.company=t3.id', 'left')
          ->join('kontragent as t4', 't1.kontragent=t4.id', 'left')
          ->join('clients_company as t5', 't1.clients_company=t5.id', 'left')
@@ -41,9 +41,17 @@ class dealpage_model extends Model
 		return $res;
 	}
 
-	public function getDeals()
+	public function getDeals($user_id)
 	{
-		return $this->db->get('deal')->results();
+		$res = $this->db->select('t1.id, t1.name')
+         ->from('deal as t1')
+         ->join('company as t3', 't1.company=t3.id', 'left')
+         ->where('t3.author', $user_id, $user_id == 0 ? '>' : '=')
+         ->group_by('t1.id')
+         ->get()
+         ->results();
+         // echo $this->db->last_query();
+         return $res;
 	}
 
 	public function addDeal($data){

@@ -44,7 +44,7 @@ class Deals extends Controller
 						$data[$item] = $this->input->post($item);
 				});
 				// debug($data);
-				$data['author'] = '1';
+				$data['author'] = '1'; 
 				if( $this->input->post('send-new-deal')){
 					if($user_role != 'admin')
 						$data['author'] = $user_id;

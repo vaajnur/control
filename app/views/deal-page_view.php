@@ -288,7 +288,7 @@
     }?>
   </select>
 
-  <select id="client" name="client" id="" class="d-none">
+  <!-- <select id="client" name="client" id="" class="d-none">
     <? if(!empty($clients)){
       $clients1 = [];
       array_walk($clients, function($item) use(&$clients1){ $clients1[$item->id] = $item->name;});
@@ -310,7 +310,7 @@
       array_walk($kontragents, function($item) use(&$kontragents1){ $kontragents1[$item->id] = $item->name;});
       echo json_encode($kontragents1);
     }?>  
-  </select>
+  </select> -->
 
 
 <!-- ADD DEAL MODAL/FORM -->

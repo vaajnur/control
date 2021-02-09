@@ -25,10 +25,10 @@ class dealpage extends Controller
 
 		if(  ( $this->input->post('send-new-deal') || $this->input->post('send-edit-deal')) && $this->input->request_method() == 'POST'){
 			$required_fields = array(
-				'date_create', 'name'
+				'date_create', 'name', 'clients_company', 'company', 'kontragent'
 			);
 			$another_fields = array(
-				'client', 'company', 'kontragent', 'summa',
+				'summa', 'komissia'
 			);
 			$empty_fields = array_filter($required_fields, function($item){
 				return $this->input->post($item) == '';
@@ -37,13 +37,16 @@ class dealpage extends Controller
 				$data = [];
 				$all_fields = array_merge($required_fields, $another_fields);
 				array_walk($all_fields, function($item, $k) use(&$data){
-					if( in_array($item, ['name', 'summa']) )
+					if( in_array($item, ['name', 'summa', 'komissia']) )
 						$data[$item] = Encrypt($this->input->post($item));
 					else
 						$data[$item] = $this->input->post($item);
 				});
 				// debug($data);
+				$data['author'] = '1';
 				if( $this->input->post('send-new-deal')){
+					if($user_role != 'admin')
+						$data['author'] = $user_id;
 					$res = $this->deals->addDeal($data);
 				}elseif( $this->input->post('send-edit-deal') && $this->input->post('id') > 0){
 					$this->deals->updateDeal($data, $this->input->post('id'));
@@ -150,11 +153,15 @@ class dealpage extends Controller
 		$data1['deal'] = decryptVals($this->deals->getDealById($id));
 		$data1['deal_docs'] = decryptVals($this->deals->getDealDocs($id));
 		$data1['deal_transactions'] = decryptVals($this->deals->getDealTransactions($id));			
-		$data1['deals'] = decryptVals($this->deals->getDeals());		
+		// для селекта в транзакциях
+		$data1['deals'] = decryptVals($this->deals->getDeals($user_role == 'admin' ? '0' : $user_id));		
+		// debug($data1['deals']);
+		// для селектов в редактировании сделки
 		$data1['clients'] = decryptVals($this->deals->getClients());	
 		$data1['clients_company'] = decryptVals($this->deals->getClientsCompany());	
 		$data1['companies'] = decryptVals($this->deals->getCompanies());
-		$data1['kontragents'] = decryptVals($this->deals->getKontragents());		// debug($data1['deal_docs']);
+		$data1['kontragents'] = decryptVals($this->deals->getKontragents());		
+		// debug($data1['deal_docs']);
 		if(isset($data1['mess']) && $data1['mess']['type'] == 'success')
 			redirect($_SERVER['REQUEST_URI']);
 		$this->load->view('deal-page_view', $data1);

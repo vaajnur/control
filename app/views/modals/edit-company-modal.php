@@ -1,7 +1,4 @@
-<div class="modal fade bd-example-modal-lg edit-company-modal modal-edit"
-     tabindex="-1"
-     role="dialog"
-     aria-hidden="true">
+<div class="modal fade bd-example-modal-lg edit-company-modal modal-edit" tabindex="-1" role="dialog" aria-hidden="true"> 
   <div class="modal-dialog modal-lg">
     <div class="modal-content p-4">
       <div class="float-right">
@@ -160,4 +157,5 @@
       </form>
     </div>
   </div>
+</div>
 </div>
