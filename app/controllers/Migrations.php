@@ -13,13 +13,15 @@ class migrations extends Controller
 			redirect('/login');
 		}
 
-		if($this->session->get('logined')->role != 'admin')
+		if($this->session->get('logined')->role != 'admin'){
 			redirect('/');
-		$this->asset->set_title('migrations - Контрол');
-		$this->load->model('migrations_model', 'migrations', '');
-		$data1 = [];
-		$data1['migrations'] = $this->migrations->getmigrations();
-		$this->load->view('migrations_view', $data1);
+		}else{
+			$this->asset->set_title('migrations - Контрол');
+			$this->load->model('migrations_model', 'migrations', '');
+			$data1 = [];
+			$data1['migrations'] = $this->migrations->getmigrations();
+			$this->load->view('migrations_view', $data1);
+		}
 	}
 }
 			

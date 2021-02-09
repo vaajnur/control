@@ -61,9 +61,12 @@ class transactions_model extends Model
 	}
 
 	public function getDeals($user_id){
+		// сделки фильтруются по компаниям операциониста
 		$res = $this->db->select('*')
-         ->from('deal')
-         ->where('author', $user_id, $user_id == 0 ? '>' : '=')
+         ->from('deal d')
+         ->join('company as com', 'd.company=com.id', 'left')
+         ->where('com.author', $user_id, $user_id == 0 ? '>' : '=')
+         // ->where('author', $user_id, $user_id == 0 ? '>' : '=')
 	     ->get()
          ->results();
          return $res;
