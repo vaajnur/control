@@ -1,4 +1,5 @@
 $(function(){
+
 	if($('.select2').length > 0){
 		$('.select2').each(function(){
 			$(this).select2({ tag: true })
@@ -37,11 +38,12 @@ $(function(){
 			window.history.pushState('', '', location.pathname.replace($(this).attr('data-year')+'_', ''));
 		filter_trans_year_month(tabledit_for_trans)
 	})
-	$('.nav-tabs.transactions-tabs a').on('click', function(){
-		if($('.btn-group-years .btn-dark').length > 0 || $('.btn-group-months .btn-dark').length > 0 ){
-			filter_trans_year_month(tabledit_for_trans)
-		}
-	})
+
+	// $('.nav-tabs.transactions-tabs a').on('click', function(){
+	// 	if($('.btn-group-years .btn-dark').length > 0 || $('.btn-group-months .btn-dark').length > 0 ){
+	// 		// filter_trans_year_month(tabledit_for_trans)
+	// 	}
+	// })
 
 	function filter_trans_year_month(tabledit_for_trans){
 		var selected_months = []
@@ -98,8 +100,11 @@ $(function(){
 		$(":input").inputmask()
 		
 		$('[name="event_date"]').inputmask({"mask": "9999-99-99"})
+		$('[name="contract_date"]').inputmask({"mask": "9999-99-99"})
 		$('[name="komissia"]').inputmask({"regex": "^[0-9][0-9]?$|^100$"})
-		$('[name="summa"]').inputmask({"regex": "^[0-9]+$"})
+		$('[name="summa"]').inputmask({"regex": "^[0-9]+$"}) 
+		$('[name="event_date"]').inputmask({ alias: "datetime", inputFormat: "dd.mm.yyyy" })
+		
 	})
 
 	$( ".modal" ).on('shown.bs.modal', function(){
@@ -182,7 +187,38 @@ $(function(){
 	})
 
 
-	
+
+	function inputsCalculate() {
+
+		function toIssueCalculate (form) {
+			const sumFieldVal = $(form).find('input[name="summa"]').val()
+			const commissionFieldVal = $(form).find('input[name="komissia"]').val()
+			let result = sumFieldVal - ((sumFieldVal / 100) * commissionFieldVal)
+			return result.toFixed(2)
+		}
+
+		function toCommissionRubCalculate (form) {
+			const sumFieldVal = $(form).find('input[name="summa"]').val()
+			const toIssueVal = $(form).find('input[name="to-issue"]').val()
+			let result = sumFieldVal - toIssueVal
+			return result.toFixed(2)
+		}
+
+
+		$('input[name="summa"]').on('keyup', function() {
+			$('input[name="to-issue"]').val(toIssueCalculate($(this).closest('form') || ''))
+			$('input[name="commission-rub"]').val(toCommissionRubCalculate($(this).closest('form') || ''))
+		})
+
+		$('input[name="komissia"]').on('keyup', function() {
+			$('input[name="to-issue"]').val(toIssueCalculate($(this).closest('form') || ''))
+			$('input[name="commission-rub"]').val(toCommissionRubCalculate($(this).closest('form') || ''))
+		})
+
+
+	}
+
+	inputsCalculate()
 
 
 	// DELETE DEAL/COMPANY/KONTRAGENT
@@ -285,24 +321,101 @@ $(function(){
 	})
 
 	// EDIT TRANSACTIONS  in table
-	if($('.table-editable-transaction').length > 0){
+	if($('.table-editable-transaction-in').length > 0){
 		tabledit_for_trans()
 	}
 
+	// *************** Договора
+	if ($('#contracts-table').length > 0) {
+		$('#contracts-table').Tabledit({
+		    url: '/dogovor',
+		    columns: {
+		        identifier: [0, 'id'],
+		        editable: [
+			        [1, 'number'],
+					[2, 'date1'],
+		        ]
+		    },
+		    buttons: {
+		        edit: {
+		            class: 'btn btn-sm btn-primary',
+		            html: '<span class="mdi mdi-pencil"></span>',
+		            action: 'edit'
+		        },
+		        delete: {
+		            class: 'btn btn-sm btn-danger',
+		            html: '<i class="fas fa-trash-alt"></i>',
+		            action: 'delete'
+		        },
+		        save: {
+		        	class: 'btn btn-sm btn-success',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        	action: 'save'
+		        },
+		        confirm: {
+		        	class: 'btn btn-sm btn-danger',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        }
+		    },
+		    onDraw: function() {
+		        console.log('onDraw()');
+		        // $('.table-editable-transaction select.tabledit-input').select2()
+		        // $('.table-editable-transaction .select2-container').hide()
+		    },
+		    onSuccess: function(data, textStatus, jqXHR) {
+		        console.log('onSuccess(data, textStatus, jqXHR)');
+		        console.log(data);
+		        console.log(textStatus);
+		        console.log(jqXHR);
+		    },
+		    onFail: function(jqXHR, textStatus, errorThrown) {
+		        console.log('onFail(jqXHR, textStatus, errorThrown)');
+		        console.log(jqXHR.responseText);
+		        console.log(textStatus);
+		        console.log(errorThrown);
+		    },
+		    onAlways: function() {
+		        console.log('onAlways()');
+		    },
+		    onAjax: function(action, serialize) {
+		        console.log('onAjax(action, serialize)');
+		        console.log(action);
+		        console.log(serialize);
+		    }
+		});
+	}
+
 	function tabledit_for_trans(){
-		$('.table-editable-transaction').Tabledit({
+		// //////////////// IN
+		$('.table-editable-transaction-in').Tabledit({
 		    url: '/transactions',
 		    columns: {
 		        identifier: [0, 'id'],
 		        editable: [
-			        [1, 'event_date'], 
+		        	[1, 'event_date'],
+					[2, 'company', $('#company').text().trim() != false ? $('#company').text().trim() : '[]'],
+					[3, 'summa'],
+					[4, 'clients_company', $('#clients_company').text().trim() != false ? $('#clients_company').text().trim() : '{}'],
+					[5, 'client', $('#client').text().trim() != false ? $('#client').text().trim() : '[]'],
+					[6, 'komissia'],
+					[7, 'osnovanie_platezha'],
+					[8, 'dogovor', $('#dogovor').text().trim() != false ? $('#dogovor').text().trim() : '[]'],
+					// [9, 'k_vydache'],
+					// [10, 'data_vydachi'],
+					[11, 'vydano', '{"0":"Нет", "1":"Да"}'],
+					[12, 'commentari'],
+					// [13, 'komissii_rub'],
+					[14, 'zakryvayushchie_sdelany', '{"0":"Нет", "1":"Да"}'],
+					[15, 'zakryvayushchie_otpravleny', '{"0":"Нет", "1":"Да"}']
+
+			        // [1, 'event_date'], 
 			        // [2, 'client', $('#client').text().trim() != false ? $('#client').text().trim() : '[]' ], 
 			        // [3, 'company', $('#company').text().trim() != false ? $('#company').text().trim() : '[]'],
 			        // [4, 'kontragent', $('#kontragent').text().trim() != false ? $('#kontragent').text().trim() : '{}'],
-			        [2, 'deal' , $('#deals').text().trim() ],
-			        [4, 'summa'],
-			        [5, 'komissia'],
-			        [6, 'commentari']
+			        // [2, 'deal' , $('#deals').text().trim() ],
+			        // [4, 'summa'],
+			        // [5, 'komissia'],
+			        // [6, 'commentari']
 		        ]
 		    },
 		    buttons: {
@@ -352,6 +465,79 @@ $(function(){
 		        console.log(serialize);
 		    }
 		});
+
+
+		// /////////////// OUT
+		$('.table-editable-transaction-out').Tabledit({
+		    url: '/transactions',
+		    columns: {
+		        identifier: [0, 'id'],
+		        editable: [
+			        [1, 'event_date'],
+					[2, 'company', $('#company').text().trim() != false ? $('#company').text().trim() : '[]'],
+					[3, 'summa'],
+					[4, 'course'],
+					[5, 'nomer_kontrakta'],
+					[6, 'otpravleno', '{"0":"Нет", "1":"Да"}'],
+					[7, 'otmecheno', '{"0":"Нет", "1":"Да"}'],
+			        // [1, 'event_date'], 
+			        // [2, 'client', $('#client').text().trim() != false ? $('#client').text().trim() : '[]' ], 
+			        // [3, 'company', $('#company').text().trim() != false ? $('#company').text().trim() : '[]'],
+			        // [4, 'kontragent', $('#kontragent').text().trim() != false ? $('#kontragent').text().trim() : '{}'],
+			        // [2, 'deal' , $('#deals').text().trim() ],
+			        // [4, 'summa'],
+			        // [5, 'komissia'],
+			        // [6, 'commentari']
+		        ]
+		    },
+		    buttons: {
+		        edit: {
+		            class: 'btn btn-sm btn-primary',
+		            html: '<span class="mdi mdi-pencil"></span>',
+		            action: 'edit'
+		        },
+		        delete: {
+		            class: 'btn btn-sm btn-danger',
+		            html: '<i class="fas fa-trash-alt"></i>',
+		            action: 'delete'
+		        },
+		        save: {
+		        	class: 'btn btn-sm btn-success',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        	action: 'save'
+		        },
+		        confirm: {
+		        	class: 'btn btn-sm btn-danger',
+		        	html: '<span class="mdi mdi-check"></span>',
+		        }
+		    },
+		    onDraw: function() {
+		        console.log('onDraw()');
+		        $('.table-editable-transaction select.tabledit-input').select2()
+		        $('.table-editable-transaction .select2-container').hide()
+		    },
+		    onSuccess: function(data, textStatus, jqXHR) {
+		        console.log('onSuccess(data, textStatus, jqXHR)');
+		        console.log(data);
+		        console.log(textStatus);
+		        console.log(jqXHR);
+		    },
+		    onFail: function(jqXHR, textStatus, errorThrown) {
+		        console.log('onFail(jqXHR, textStatus, errorThrown)');
+		        console.log(jqXHR.responseText);
+		        console.log(textStatus);
+		        console.log(errorThrown);
+		    },
+		    onAlways: function() {
+		        console.log('onAlways()');
+		    },
+		    onAjax: function(action, serialize) {
+		        console.log('onAjax(action, serialize)');
+		        console.log(action);
+		        console.log(serialize);
+		    }
+		});
+
 	}
 
 		// EDIT DEALS in table

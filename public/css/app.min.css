@@ -46,3 +46,7 @@ table div.btn-toolbar {
 .tabledit-deleted-row.danger button {
 	display: none;
 }
+
+table .tabledit-input.form-control {
+	min-width: 100px;
+}

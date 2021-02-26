@@ -43,10 +43,10 @@ class dealpage extends Controller
 						$data[$item] = $this->input->post($item);
 				});
 				// debug($data);
-				$data['author'] = '1';
+				// $data['author'] = '1';
 				if( $this->input->post('send-new-deal')){
-					if($user_role != 'admin')
-						$data['author'] = $user_id;
+					// if($user_role != 'admin')
+						// $data['author'] = $user_id;
 					$res = $this->deals->addDeal($data);
 				}elseif( $this->input->post('send-edit-deal') && $this->input->post('id') > 0){
 					$this->deals->updateDeal($data, $this->input->post('id'));

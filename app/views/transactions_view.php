@@ -68,23 +68,32 @@
                 <div class="row">
                   <div class="col-12">
                     <div class="card">
-                      <div class="card-body">
+                      <div class="">
                         <div class="table-responsive">
-                          <table class="table table-centered mb-0 table-editable-transaction">
+                          <table class="table table-centered mb-0 table-editable-transaction-in">
                             <thead>
                             <tr>
                               <th>#</th>
-                              <th>Дата проведения</th>
-                              <!-- <th>Клиент</th> -->
-                              <!-- <th>Компания</th> -->
-                              <!-- <th>Контрагент</th> -->
-                              <th>Сделка</th>
-                              <th>Основание (документ)</th>
-                              <th>Сумма</th>
-                              <th>Комиссия %</th>
-                              <th>Комментарий</th>
+                              <th>Дата </th>
+                              <th>Компания </th>
+                              <th>Сумма </th>
+                              <!-- <th>Контрагент </th> -->
+                              <th>Компании клиента </th>
+                              <th>Клиент </th>
+                              <th>Комиссия </th>
+                              <th>Основание платежа </th>
+                              <th>Договор </th>
+                              <th>К Выдаче </th>
+                              <th>Дата выдачи </th>
+                              <th>Выдано </th>
+                              <th>Комментарий </th>
+                              <th>Комиссии руб. </th>
+                              <th>Закрывающие сделаны </th>
+                              <th>Закрывающие отправлены </th>
                             </tr>
                             </thead>
+
+
 
                             <tbody>
                               <? if(!empty($transactions_in)){
@@ -93,14 +102,21 @@
                                   <tr>
                                     <td><?=$trans_in->id;?></td>
                                     <td><?=$trans_in->event_date;?></td>
-                                    <!-- <td><?=$trans_in->client_name;?></td> -->
-                                    <!-- <td><?=$trans_in->company_name;?></td> -->
-                                    <!-- <td><?=$trans_in->kontragent_name;?></td> -->
-                                    <td><?=$trans_in->deal_name;?></td>
-                                    <td><?=$trans_in->document;?></td>
+                                    <td><?=$trans_in->company_name;?></td>
                                     <td><?=$trans_in->summa;?> </td>
+                                    <td><?=$trans_in->clients_company;?></td>
+                                    <td><?=$trans_in->client_name;?></td>
                                     <td><?=$trans_in->komissia;?> </td>
-                                    <td><?=$trans_in->commentari;?></td>
+                                    <td><?=$trans_in->osnovanie_platezha;?> </td>
+                                    <td><?=$trans_in->dogovor_number;?> </td>
+                                    <td><?=$trans_in->k_vydache;?> </td>
+                                    <td><?=$trans_in->data_vydachi;?> </td>
+                                    <td><?=$trans_in->vydano;?> </td>
+                                    <td><?=$trans_in->commentari;?> </td>
+                                    <td><?=$trans_in->komissii_rub;?></td>
+                                    <td><?=$trans_in->zakryvayushchie_sdelany;?></td>
+                                    <td><?=$trans_in->zakryvayushchie_otpravleny;?></td>
+                                    <!-- <td><?=$trans_in->deal_name;?></td> -->
                                   </tr>
 
                                 <?}
@@ -121,19 +137,17 @@
                     <div class="card">
                       <div class="card-body">
                         <div class="table-responsive">
-                          <table class="table table-centered mb-0 table-editable-transaction">
+                          <table class="table table-centered mb-0 table-editable-transaction-out">
                             <thead>
                             <tr>
                               <th>#</th>
-                              <th>Дата проведения</th>
-                              <!-- <th>Клиент</th> -->
-                              <!-- <th>Компания</th> -->
-                              <!-- <th>Контрагент</th> -->
-                              <th>Сделка</th>
-                              <th>Основание (документ)</th>
-                              <th>Сумма</th>
-                              <th>Курс</th>
-                              <th>Комментарий</th>
+                              <th>Дата </th>
+                              <th>Компания </th>
+                              <th>Сумма </th>
+                              <th>Курс </th>
+                              <th>Номер контракта </th>
+                              <th>Отправлено  </th>
+                              <th>Отмечено </th>
                             </tr>
                             </thead>
 
@@ -144,14 +158,17 @@
                                   <tr>
                                     <td><?=$trans_out->id;?></td>
                                     <td><?=$trans_out->event_date;?></td>
-                                    <!-- <td><?=$trans_out->client_name;?></td> -->
-                                    <!-- <td><?=$trans_out->company_name;?></td> -->
-                                    <!-- <td><?=$trans_out->kontragent_name;?></td> -->
-                                    <td><?=$trans_out->deal_name;?></td>
-                                    <td><?=$trans_out->document;?></td>
+                                    <td><?=$trans_out->company_name;?></td>
                                     <td><?=$trans_out->summa;?></td>
                                     <td><?=$trans_out->course;?></td>
-                                    <td><?=$trans_out->commentari;?></td>
+                                    <td><?=$trans_out->nomer_kontrakta;?></td>
+                                    <td><?=$trans_out->otpravleno;?></td>
+                                    <td><?=$trans_out->otmecheno;?></td>
+                                    <!-- <td><?=$trans_out->client_name;?></td> -->
+                                    <!-- <td><?=$trans_out->kontragent_name;?></td> -->
+                                    <!-- <td><?=$trans_out->deal_name;?></td> -->
+                                    <!-- <td><?=$trans_out->document;?></td> -->
+                                    <!-- <td><?=$trans_out->commentari;?></td> -->
                                   </tr>
 
                                 <?}
@@ -183,33 +200,37 @@
 
   <select id="deals" name="deals" id="" class="d-none">
     <? if(!empty($deals)){
-      $deals1 = [];
-      array_walk($deals, function($item) use(&$deals1){ $deals1[$item->id] = $item->name;});
-      echo json_encode($deals1);
+      echo json_encode($deals);
     }?>
   </select>
 
   <select id="client" name="client" id="" class="d-none">
     <? if(!empty($clients)){
-      $clients1 = [];
-      array_walk($clients, function($item) use(&$clients1){ $clients1[$item->id] = $item->name;});
-      echo json_encode($clients1);
+      echo json_encode($clients);
     }?>
   </select>
 
   <select id="company" name="company" id="" class="d-none">
     <? if(!empty($companies)){
-      $companies1 = [];
-      array_walk($companies, function($item) use(&$companies1){ $companies1[$item->id] = $item->name;});
-      echo json_encode($companies1);
+      echo json_encode($companies);
+    }?>              
+  </select>
+  
+  <select id="clients_company" name="clients_company" id="" class="d-none">
+    <? if(!empty($clients_company)){
+      echo json_encode($clients_company);
     }?>              
   </select>
 
   <select id="kontragent" name="kontragent" id="" class="d-none">
     <? if(!empty($kontragents)){
-      $kontragents1 = [];
-      array_walk($kontragents, function($item) use(&$kontragents1){ $kontragents1[$item->id] = $item->name;});
-      echo json_encode($kontragents1);
+      echo json_encode($kontragents);
+    }?>  
+  </select>
+
+  <select id="dogovor" name="dogovor" id="" class="d-none">
+    <? if(!empty($dogovors)){
+      echo json_encode($dogovors);
     }?>  
   </select>
 

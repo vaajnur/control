@@ -30,4 +30,5 @@ return [
 	'transactions/([\d_]*)/([\d_]*)' 	=> 'transactions/index/$1/$2',
 	'users' 							=> 'users/index',
 	'migrations' 						=> 'migrations/index',
+	'dogovor' 							=> 'dogovor/index',
 ];

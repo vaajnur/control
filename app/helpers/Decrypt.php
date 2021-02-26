@@ -13,6 +13,7 @@ if( ! function_exists('decryptVals') ){
 				'deal_name', 
 				'client_name', 
 				'clients_company_name',
+				'clients_company',
 				'company_name', 
 				'kontragent_name',
 				'path',

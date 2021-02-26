@@ -52,9 +52,9 @@
                           <a href="/">Главная</a>
                       </li>
 
-                      <li class="has-submenu">
+                      <!-- <li class="has-submenu">
                           <a href="/deals">Сделки</a>
-                      </li>
+                      </li> -->
 
                       <li class="has-submenu">
                           <a href="/transactions">Транзакции</a>
@@ -76,6 +76,10 @@
 
                       <li class="has-submenu">
                           <a href="/documents">Документы</a>
+                      </li>
+
+                      <li class="has-submenu">
+                          <a href="/dogovor">Договора</a>
                       </li>
                       <? if($this->session->get('logined')->role == 'admin'){?>
                       <li class="has-submenu">

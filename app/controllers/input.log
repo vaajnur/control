@@ -1,1 +1,16 @@
-NULL
+array (
+  'id' => '299',
+  'event_date' => '24.02.2021',
+  'company' => '38',
+  'summa' => '1000',
+  'clients_company' => '8',
+  'client' => '20',
+  'komissia' => '22',
+  'osnovanie_platezha' => '    ',
+  'dogovor' => '3',
+  'vydano' => '0',
+  'commentari' => '    ',
+  'zakryvayushchie_sdelany' => '1',
+  'zakryvayushchie_otpravleny' => '1',
+  'action' => 'edit',
+)
