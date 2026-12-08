@@ -1,0 +1,74 @@
+# Control (Titan MVC) local stack
+# Host networking — Docker bridge/iptables broken on this host.
+#
+# Ports (no clash with yanalukacher 8099/9086/3314):
+#   nginx  :8100  → http://control.develop/ (via shared :80 proxy)
+#   php-fpm :9087
+#   mysql  :3315
+#
+# Usage:
+#   docker compose up -d --build
+#   ./docker/bin/register-nginx.sh
+#
+# /etc/hosts:
+#   127.0.0.1 control.develop
+
+services:
+  nginx:
+    build:
+      context: ./docker/nginx
+      network: host
+    container_name: control_nginx
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./:/var/www/html:rw
+    depends_on:
+      - php
+
+  php:
+    build:
+      context: ./docker/php
+      network: host
+    container_name: control_php
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./:/var/www/html:rw
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0.45
+    container_name: control_mysql
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - --port=3315
+      - --bind-address=127.0.0.1
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+      - --sql-mode=
+    environment:
+      MYSQL_ROOT_PASSWORD: control_root
+      MYSQL_DATABASE: srv_arkvision_db
+      MYSQL_USER: srv_arkvisio_usr
+      MYSQL_PASSWORD: 4QBd5xdHAZnHJrgw
+    volumes:
+      - control_mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -P 3315 -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+volumes:
+  control_mysql_data:

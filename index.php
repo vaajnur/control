@@ -20,14 +20,15 @@ define('PUBLIC_DIR', rtrim(BASE_DIR, '/') . '/public/');
 define('VERSION', '1.1.4');
 define('DIRECT', true);
 define('ENVIRONMENT', 'development'); // production | development
+define('ENCRYPTION_KEY', 'control-local-dev-key');
 
-// log1
 // Error Reporting
 if(ENVIRONMENT == 'production') {
     error_reporting(0);
     ini_set('display_errors', 0);
 } else {
-	error_reporting(E_ALL);
+	// Titan/app code is old — hide Notice/Warning noise, keep real errors
+	error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED & ~E_STRICT);
 	ini_set('display_errors', 1);
 }
 

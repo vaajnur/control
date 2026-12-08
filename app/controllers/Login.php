@@ -10,6 +10,7 @@ class login extends Controller
 	public function index()
 	{
 		$this->asset->set_title('Вход - Контрол');
+		$data1 = [];
 		if($this->input->post('send-login') && $this->input->request_method() == 'POST'){
 			$this->load->model('Login_model', 'login', '');
 			$required_fields = array('login', 'password');
@@ -27,7 +28,7 @@ class login extends Controller
 				});
 				// var_dump($data);
 				$res = $this->login->getUser($data);
-				if($res > 0){
+				if($res){
 					$data1['mess']['text'] = 'enter success!';
 					$data1['mess']['type'] = 'success';
 					$this->session->set('logined', $res);
